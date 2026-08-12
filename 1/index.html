@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>人臉辨識</title>
+  <style>
+    :root{--ink:#000;--paper:#f6eddd;--accent:#dc6f3e}*{box-sizing:border-box}html{scroll-behavior:smooth;background:#000}body{margin:0;background:#000;color:var(--paper);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}.progress{position:fixed;inset:0 0 auto;height:3px;z-index:9;background:#ffffff14}.progress i{display:block;height:100%;background:var(--accent)}.bookend{min-height:46svh;display:grid;place-content:center;text-align:center;padding:48px 24px;background:#000}.bookend small{color:var(--accent);font-weight:700;letter-spacing:.3em}.bookend h2{font:700 clamp(40px,7vw,72px)/1 serif;margin:20px}button{font:inherit;cursor:pointer}.primary{justify-self:center;border:1px solid #f6eddd75;border-radius:99px;background:#000;color:var(--paper);padding:14px 27px;letter-spacing:.12em;transition:.2s;min-width:154px}.primary:hover{background:var(--paper);color:var(--ink)}.primary .arrow{display:inline-block;margin-left:9px;color:#f3a36f}.reader{width:min(100%,760px);margin:auto;background:#fff;transition:.3s;box-shadow:0 0 70px #0005}.reader.wide{width:min(100%,1040px)}picture,img{display:block;width:100%;height:auto}img{image-rendering:auto}.tools{position:fixed;right:16px;bottom:16px;z-index:8;display:flex;background:#000e;border:1px solid #ffffff1f;border-radius:14px;padding:5px;backdrop-filter:blur(12px)}.tools button,.tools b{border:0;background:none;color:#eee;padding:10px 13px}.tools b{color:#f3a36f;border-left:1px solid #ffffff1f;min-width:58px;text-align:center}@media(max-width:600px){.bookend{min-height:34svh}.tools{right:10px;bottom:10px}}
+  </style>
+</head>
+<body>
+  <div class="progress"><i id="bar"></i></div>
+  <header class="bookend intro" id="page-top"><small>START</small><h2>開始閱讀</h2><button class="primary" onclick="document.querySelector('.reader').scrollIntoView({behavior:'smooth',block:'start'})">向下滑動<span class="arrow" aria-hidden="true">↓</span></button></header>
+  <main class="reader"><img src="人臉辨識.png" alt="《人臉辨識》完整條漫"></main>
+  <section class="bookend end"><small>THE END</small><h2>謝謝閱讀</h2><button class="primary" onclick="goTop()">回到開頭<span class="arrow" aria-hidden="true">↑</span></button></section>
+  <aside class="tools"><button id="zoom" aria-label="切換閱讀寬度">↔ 放大</button><button onclick="goTop()" aria-label="回到頂端">↑</button><b id="pct">0%</b></aside>
+  <script>
+    const bar=document.querySelector('#bar'),pct=document.querySelector('#pct'),reader=document.querySelector('.reader'),zoom=document.querySelector('#zoom');
+    function progress(){const max=document.documentElement.scrollHeight-innerHeight,n=max?Math.min(100,scrollY/max*100):0;bar.style.width=n+'%';pct.textContent=Math.round(n)+'%'}
+    function goTop(){document.getElementById('page-top').scrollIntoView({behavior:'smooth',block:'start'})}
+    addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+    zoom.onclick=()=>{reader.classList.toggle('wide');zoom.textContent=reader.classList.contains('wide')?'↔ 標準':'↔ 放大'};
+  </script>
+</body></html>
